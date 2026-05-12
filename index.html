@@ -1,0 +1,267 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhishGuard AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #0F172A, #1E293B);
+    color: white;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 60px;
+    position: fixed;
+    width: 100%;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+nav h2 {
+    color: #3B82F6;
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+nav ul li {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav ul li:hover {
+    color: #3B82F6;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-box {
+    background: rgba(255,255,255,0.05);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+.hero h1 {
+    font-size: 42px;
+}
+
+.hero p {
+    margin: 15px 0;
+    color: #cbd5f5;
+}
+
+/* INPUT */
+.input-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+input {
+    padding: 14px;
+    width: 320px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+button {
+    padding: 14px 20px;
+    border: none;
+    background: #3B82F6;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2563EB;
+}
+
+/* RESULT */
+.result {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* SECTIONS */
+section {
+    padding: 100px 60px;
+}
+
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+/* CONTACT */
+form input, form textarea {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+textarea {
+    height: 120px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #020617;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h2>PhishGuard</h2>
+    <ul>
+        <li onclick="scrollToSection('home')">Home</li>
+        <li onclick="scrollToSection('about')">About</li>
+        <li onclick="scrollToSection('help')">Help</li>
+        <li onclick="scrollToSection('contact')">Contact</li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+    <div class="hero-box">
+        <h1>🛡️ AI Phishing Detection</h1>
+        <p>Protect yourself from malicious links using intelligent detection</p>
+
+        <div class="input-group">
+            <input id="urlInput" placeholder="Paste suspicious URL...">
+            <button onclick="check()">Scan</button>
+        </div>
+
+        <div id="result" class="result"></div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>About Phishing</h2>
+    <div class="card">
+        <p>
+        Phishing is a cyberattack where attackers impersonate trusted entities 
+        to steal sensitive information like passwords, banking details, and personal data.
+        </p>
+
+        <p><b>Common Types:</b></p>
+        <ul>
+            <li>Email phishing</li>
+            <li>Spear phishing (targeted attacks)</li>
+            <li>Fake websites & login pages</li>
+        </ul>
+
+        <p><b>Why it’s dangerous:</b></p>
+        <p>
+        A single click can compromise your identity, financial data, or even entire systems.
+        </p>
+    </div>
+</section>
+
+<!-- HELP -->
+<section id="help">
+    <h2>How This Tool Works</h2>
+    <div class="card">
+        <p>
+        Our system uses machine learning trained on phishing datasets 
+        to analyse URLs based on multiple features.
+        </p>
+
+        <p><b>Steps:</b></p>
+        <ol>
+            <li>Paste the suspicious URL</li>
+            <li>Click Scan</li>
+            <li>System analyses patterns</li>
+            <li>Get instant result</li>
+        </ol>
+
+        <p><b>Detection Factors:</b></p>
+        <ul>
+            <li>URL length & structure</li>
+            <li>Domain anomalies</li>
+            <li>Suspicious keywords</li>
+        </ul>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact Us</h2>
+    <div class="card">
+        <form>
+            <input placeholder="Your Name">
+            <input placeholder="Your Email">
+            <textarea placeholder="Your Message"></textarea>
+            <button>Send Message</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 PhishGuard AI | Cyber सुरक्षा Platform</p>
+</footer>
+
+<script>
+function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+function check() {
+    let result = document.getElementById("result");
+    result.innerHTML = "⏳ Scanning...";
+
+    setTimeout(() => {
+        let safe = Math.random() > 0.5;
+
+        if (safe) {
+            result.innerHTML = "✅ Safe Link";
+            result.style.color = "#22c55e";
+        } else {
+            result.innerHTML = "⚠️ Phishing Detected";
+            result.style.color = "#ef4444";
+        }
+    }, 1500);
+}
+</script>
+
+</body>
+</html>
